@@ -13,143 +13,56 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
     
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
         body {
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            display: flex; justify-content: center; align-items: center;
             min-height: 100vh;
             background: linear-gradient(45deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
             overflow: hidden;
         }
 
-        .background-shapes {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            z-index: -1;
-            overflow: hidden;
-        }
-        .shape {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(50px);
-        }
-        .shape-1 {
-            top: -10%; left: -10%; width: 300px; height: 300px;
-            background: rgba(255, 255, 255, 0.4);
-            animation: float 8s ease-in-out infinite alternate;
-        }
-        .shape-2 {
-            bottom: -15%; right: -10%; width: 350px; height: 350px;
-            background: rgba(255, 182, 193, 0.5);
-            animation: float 10s ease-in-out infinite alternate-reverse;
-        }
+        /* Hiasan Background */
+        .background-shapes { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; overflow: hidden; }
+        .shape { position: absolute; border-radius: 50%; filter: blur(50px); }
+        .shape-1 { top: -10%; left: -10%; width: 300px; height: 300px; background: rgba(255, 255, 255, 0.4); animation: float 8s infinite alternate; }
+        .shape-2 { bottom: -15%; right: -10%; width: 350px; height: 350px; background: rgba(255, 182, 193, 0.5); animation: float 10s infinite alternate-reverse; }
 
-        @keyframes float {
-            0% { transform: translate(0, 0); }
-            100% { transform: translate(30px, 40px); }
-        }
+        @keyframes float { 0% { transform: translate(0, 0); } 100% { transform: translate(30px, 40px); } }
 
         .glass-card {
-            position: relative;
-            width: 350px;
-            min-height: 400px;
+            position: relative; width: 350px; min-height: 400px;
             background: rgba(255, 255, 255, 0.25);
-            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border-radius: 25px;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            padding: 40px;
-            text-align: center;
-            transition: all 0.5s ease;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            overflow: hidden;
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            border-radius: 25px; border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 40px; text-align: center; transition: all 0.5s ease;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
         }
 
-        .glass-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .content-initial h2 {
-            color: #5a5a5a;
-            font-weight: 700;
-            margin-bottom: 15px;
-            font-size: 24px;
-        }
-
-        .emoji-icon {
-            font-size: 60px;
-            margin-bottom: 20px;
-            display: block;
+        .emoji-img {
+            width: 80px; height: 80px; margin-bottom: 20px;
             animation: pulse 2s infinite;
         }
         
-        @keyframes pulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.1); }
-            100% { transform: scale(1); }
-        }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+
+        .content-initial h2 { color: #5a5a5a; font-weight: 700; margin-bottom: 15px; font-size: 24px; }
 
         .open-btn {
-            margin-top: 25px;
-            padding: 12px 35px;
+            margin-top: 25px; padding: 12px 35px;
             background: linear-gradient(to right, #ff758c, #ff7eb3);
-            border: none;
-            border-radius: 50px;
-            color: white;
-            font-weight: 600;
-            font-size: 16px;
-            cursor: pointer;
-            box-shadow: 0 5px 15px rgba(255, 117, 140, 0.4);
-            transition: 0.3s;
+            border: none; border-radius: 50px; color: white;
+            font-weight: 600; font-size: 16px; cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 117, 140, 0.4); transition: 0.3s;
         }
-        .open-btn:hover {
-            transform: scale(1.05);
-            box-shadow: 0 8px 20px rgba(255, 117, 140, 0.6);
-        }
+        .open-btn:hover { transform: scale(1.05); }
 
-        .secret-message {
-            display: none;
-            opacity: 0;
-        }
-        
-        .secret-message.show {
-            display: block;
-            animation: fadeIn 1s forwards;
-        }
+        .secret-message { display: none; opacity: 0; }
+        .secret-message.show { display: block; animation: fadeIn 1s forwards; }
+        .secret-message p { color: #555; font-size: 16px; line-height: 1.8; margin-bottom: 20px; }
+        .highlight { color: #d63384; font-weight: bold; }
 
-        .secret-message p {
-            color: #555;
-            font-size: 16px;
-            line-height: 1.8;
-            margin-bottom: 20px;
-        }
-        
-        .highlight {
-            color: #d63384;
-            font-weight: bold;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        
-        .glass-card.opened {
-            width: 90%;
-            max-width: 500px;
-        }
-
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .glass-card.opened { width: 90%; max-width: 500px; }
     </style>
 </head>
 <body>
@@ -162,13 +75,13 @@
     <div class="glass-card" id="myCard">
         
         <div class="content-initial" id="initialView">
-            <span class="emoji-icon"></span>
+            <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/2728/512.gif" alt="Sparkles" class="emoji-img">
             <h2>Ada pesan buat kamu...</h2>
             <button class="open-btn" onclick="openCard()">Buka Sekarang</button>
         </div>
 
         <div class="secret-message" id="secretView">
-            <span class="emoji-icon"></span>
+            <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f48c/512.gif" alt="Love Letter" class="emoji-img">
             <h2>Hai!</h2>
             <p>
                 Gue cuma mau bilang, <span class="highlight">tetap semangat ya!</span> Buat hari ini dan hari-hari ke depannya. <br>
@@ -187,15 +100,10 @@
             const card = document.getElementById('myCard');
             const initialView = document.getElementById('initialView');
             const secretView = document.getElementById('secretView');
-
             card.classList.add('opened');
             initialView.style.display = 'none';
-            
-            setTimeout(() => {
-                secretView.classList.add('show');
-            }, 300);
+            setTimeout(() => { secretView.classList.add('show'); }, 300);
         }
     </script>
-
 </body>
 </html>
